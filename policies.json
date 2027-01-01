@@ -1,0 +1,10 @@
+{
+  "reviewed": "2027-01-01",
+  "profiles": {
+    "private": [],
+    "chrome": [{"id":"chrome-p256-ca","match":"p256-ca","deadline":"2027-03-15T00:00:00Z","source":"https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o","status":"announced; Chrome 164+"}],
+    "firefox": [{"id":"firefox-p256-ca","match":"p256-ca","deadline":"2027-03-15T00:00:00Z","source":"https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c","status":"announced; date-only modeled at UTC midnight"}],
+    "edge": [{"id":"edge-p256-ca","match":"p256-ca","deadline":"2027-03-15T00:00:00Z","source":"https://learn.microsoft.com/microsoft-edge/web-platform/post-quantum-cryptography","status":"planned by this date; date-only modeled at UTC midnight"}],
+    "apple": [{"id":"apple-p256-ca","match":"p256-ca","deadline":"2027-03-15T00:00:00Z","source":"https://github.com/apple/apple-root-program/blob/main/policy.md","status":"announced root-program block; TLS subset; date-only modeled at UTC midnight"}]
+  }
+}

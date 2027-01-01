@@ -1,0 +1,31 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+*.key
+*.p12
+*.pfx
+*.pem
+*.crt
+*.cer
+*.crl
+*.der
+.env
+review-*/
+assessment/
+reports/
+output/
+# Deliberately include the public-only synthetic test fixtures
+!examples/demo-input/*.pem
+# Generated outputs may expose internal certificate metadata
+**/chain.dot
+**/chain.svg
+**/report.json
+!examples/before/chain.dot
+!examples/before/chain.svg
+!examples/before/report.json
+!examples/cutoff/chain.dot
+!examples/cutoff/chain.svg
+!examples/cutoff/report.json
