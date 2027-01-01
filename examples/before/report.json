@@ -1,0 +1,153 @@
+{
+  "version": "0.1.1",
+  "profile": "chrome",
+  "policy_reviewed": "2027-01-01",
+  "evaluation": "2027-01-01T00:00:00Z",
+  "purpose": "sslserver",
+  "hostname": "example.test",
+  "leaf": "6ec4a2f3b4932156910c2bab2ca7caa31439aaf2c4f7b5901b3d32df24cc3e30",
+  "certificates": {
+    "16dd83c2bb1f91d001683656c822a32b7019f285da3a846502ab1c12ab2138d1": {
+      "sha256": "16dd83c2bb1f91d001683656c822a32b7019f285da3a846502ab1c12ab2138d1",
+      "subject": "CN=Issuing",
+      "issuer": "CN=Root",
+      "serial": "2",
+      "public_key": {
+        "type": "EC",
+        "curve": "secp256r1",
+        "bits": 256
+      },
+      "signature_oid": "1.2.840.10045.4.3.3",
+      "signature_hash": "sha384",
+      "ca": true,
+      "anchor": false,
+      "path_length": 0,
+      "not_before": "2026-12-20T00:00:00Z",
+      "not_after": "2028-01-01T00:00:00Z",
+      "time_valid": true,
+      "san": [],
+      "eku": []
+    },
+    "6ec4a2f3b4932156910c2bab2ca7caa31439aaf2c4f7b5901b3d32df24cc3e30": {
+      "sha256": "6ec4a2f3b4932156910c2bab2ca7caa31439aaf2c4f7b5901b3d32df24cc3e30",
+      "subject": "CN=example.test",
+      "issuer": "CN=Issuing",
+      "serial": "3",
+      "public_key": {
+        "type": "EC",
+        "curve": "secp256r1",
+        "bits": 256
+      },
+      "signature_oid": "1.2.840.10045.4.3.3",
+      "signature_hash": "sha384",
+      "ca": false,
+      "anchor": false,
+      "path_length": null,
+      "not_before": "2026-12-20T00:00:00Z",
+      "not_after": "2027-06-01T00:00:00Z",
+      "time_valid": true,
+      "san": [
+        "<DNSName(value='example.test')>"
+      ],
+      "eku": [
+        "1.3.6.1.5.5.7.3.1",
+        "1.3.6.1.5.5.7.3.2"
+      ]
+    },
+    "cf7f48202bb6d8b3dad5b64fa7afb2070941c4f2604a88ccd4e1d73c0a0bf8d6": {
+      "sha256": "cf7f48202bb6d8b3dad5b64fa7afb2070941c4f2604a88ccd4e1d73c0a0bf8d6",
+      "subject": "CN=Root",
+      "issuer": "CN=Root",
+      "serial": "1",
+      "public_key": {
+        "type": "EC",
+        "curve": "secp384r1",
+        "bits": 384
+      },
+      "signature_oid": "1.2.840.10045.4.3.3",
+      "signature_hash": "sha384",
+      "ca": true,
+      "anchor": true,
+      "path_length": 2,
+      "not_before": "2026-12-20T00:00:00Z",
+      "not_after": "2030-01-01T00:00:00Z",
+      "time_valid": true,
+      "san": [],
+      "eku": []
+    }
+  },
+  "edges": [
+    {
+      "child": "6ec4a2f3b4932156910c2bab2ca7caa31439aaf2c4f7b5901b3d32df24cc3e30",
+      "issuer": "16dd83c2bb1f91d001683656c822a32b7019f285da3a846502ab1c12ab2138d1",
+      "signature_valid": true,
+      "detail": "signature verified"
+    },
+    {
+      "child": "16dd83c2bb1f91d001683656c822a32b7019f285da3a846502ab1c12ab2138d1",
+      "issuer": "cf7f48202bb6d8b3dad5b64fa7afb2070941c4f2604a88ccd4e1d73c0a0bf8d6",
+      "signature_valid": true,
+      "detail": "signature verified"
+    }
+  ],
+  "paths": [
+    {
+      "path": [
+        "6ec4a2f3b4932156910c2bab2ca7caa31439aaf2c4f7b5901b3d32df24cc3e30",
+        "16dd83c2bb1f91d001683656c822a32b7019f285da3a846502ab1c12ab2138d1",
+        "cf7f48202bb6d8b3dad5b64fa7afb2070941c4f2604a88ccd4e1d73c0a0bf8d6"
+      ],
+      "openssl_valid": true,
+      "openssl_detail": "<temporary>/leaf.pem: OK\nChain:\ndepth=0: CN=example.test (untrusted)\ndepth=1: CN=Issuing (untrusted)\ndepth=2: CN=Root",
+      "crl_valid": true,
+      "crl_detail": "<temporary>/leaf.pem: OK\nChain:\ndepth=0: CN=example.test (untrusted)\ndepth=1: CN=Issuing (untrusted)\ndepth=2: CN=Root",
+      "policy_hits": [
+        {
+          "id": "chrome-p256-ca",
+          "match": "p256-ca",
+          "deadline": "2027-03-15T00:00:00Z",
+          "source": "https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o",
+          "status": "announced; Chrome 164+",
+          "certificate": "16dd83c2bb1f91d001683656c822a32b7019f285da3a846502ab1c12ab2138d1",
+          "active": false
+        }
+      ],
+      "operational_deadline": "2027-03-15T00:00:00Z",
+      "usable_at_evaluation": true
+    }
+  ],
+  "crls": [
+    {
+      "sha256": "c5e84ae70892f2ea08f9ad780ea4d04e789b5c5dd674f002b4ca127589359e3f",
+      "issuer": "CN=Root",
+      "this_update": "2026-12-25T00:00:00Z",
+      "next_update": "2027-05-01T00:00:00Z",
+      "fresh_at_evaluation": true,
+      "signers": [
+        {
+          "sha256": "cf7f48202bb6d8b3dad5b64fa7afb2070941c4f2604a88ccd4e1d73c0a0bf8d6",
+          "signature_valid": true,
+          "crl_sign_allowed": true
+        }
+      ],
+      "entries": []
+    },
+    {
+      "sha256": "952188f6892e141e242629d8ef5469d889cd9b7ea9349c1843eb8fb3711e0873",
+      "issuer": "CN=Issuing",
+      "this_update": "2026-12-25T00:00:00Z",
+      "next_update": "2027-05-01T00:00:00Z",
+      "fresh_at_evaluation": true,
+      "signers": [
+        {
+          "sha256": "16dd83c2bb1f91d001683656c822a32b7019f285da3a846502ab1c12ab2138d1",
+          "signature_valid": true,
+          "crl_sign_allowed": true
+        }
+      ],
+      "entries": []
+    }
+  ],
+  "result": "candidate_usable",
+  "limitations": "Explicit supplied anchors only; not a browser trust verdict; no AIA/OCSP/CT or online revocation. Deadline is a planning bound, not a guarantee."
+}
