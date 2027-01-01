@@ -1,0 +1,15 @@
+digraph PKIViz {
+graph [rankdir=TB, bgcolor="white", pad="0.3", labelloc=t, fontname="Helvetica", fontsize=18];
+node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10];
+edge [fontname="Helvetica", fontsize=9];
+label="PKIViz | X.509 path analysis\nchrome | 2027-03-15T00:00:00Z\nno usable candidate | 1 path(s)";
+n16dd83c2bb1f91d001683656c822a32b7019f285da3a846502ab1c12ab2138d1 [label="CN=Issuing\nCA\nEC secp256r1\nExpires 2028-01-01T00:00:00Z\nSHA-256 16dd83c2bb1f91d0\nPolicy cutoff active", fillcolor="#fee2e2"];
+n6ec4a2f3b4932156910c2bab2ca7caa31439aaf2c4f7b5901b3d32df24cc3e30 [label="CN=example.test\nLEAF / end entity\nEC secp256r1\nExpires 2027-06-01T00:00:00Z\nSHA-256 6ec4a2f3b4932156\n", fillcolor="#e5e7eb"];
+ncf7f48202bb6d8b3dad5b64fa7afb2070941c4f2604a88ccd4e1d73c0a0bf8d6 [label="CN=Root\nTRUST ANCHOR\nEC secp384r1\nExpires 2030-01-01T00:00:00Z\nSHA-256 cf7f48202bb6d8b3\n", fillcolor="#e5e7eb"];
+n16dd83c2bb1f91d001683656c822a32b7019f285da3a846502ab1c12ab2138d1 -> n6ec4a2f3b4932156910c2bab2ca7caa31439aaf2c4f7b5901b3d32df24cc3e30 [color="#15803d", style="solid", label="signature verified"];
+ncf7f48202bb6d8b3dad5b64fa7afb2070941c4f2604a88ccd4e1d73c0a0bf8d6 -> n16dd83c2bb1f91d001683656c822a32b7019f285da3a846502ab1c12ab2138d1 [color="#15803d", style="solid", label="signature verified"];
+crlc5e84ae70892f2ea08f9ad780ea4d04e789b5c5dd674f002b4ca127589359e3f [shape=note, label="CRL: CN=Root\nNext update 2027-05-01T00:00:00Z\n0 revocation entries\nFresh at evaluation", fillcolor="#dbeafe"];
+ncf7f48202bb6d8b3dad5b64fa7afb2070941c4f2604a88ccd4e1d73c0a0bf8d6 -> crlc5e84ae70892f2ea08f9ad780ea4d04e789b5c5dd674f002b4ca127589359e3f [style=dotted, color=green, label="CRL signature valid"];
+crl952188f6892e141e242629d8ef5469d889cd9b7ea9349c1843eb8fb3711e0873 [shape=note, label="CRL: CN=Issuing\nNext update 2027-05-01T00:00:00Z\n0 revocation entries\nFresh at evaluation", fillcolor="#dbeafe"];
+n16dd83c2bb1f91d001683656c822a32b7019f285da3a846502ab1c12ab2138d1 -> crl952188f6892e141e242629d8ef5469d889cd9b7ea9349c1843eb8fb3711e0873 [style=dotted, color=green, label="CRL signature valid"];
+}
