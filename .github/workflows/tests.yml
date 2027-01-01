@@ -1,0 +1,44 @@
+name: Cross-platform regression tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Linux native dependencies and installer
+        if: runner.os == 'Linux'
+        shell: bash
+        run: bash install.sh --install-deps
+      - name: macOS native dependencies and installer
+        if: runner.os == 'macOS'
+        shell: bash
+        run: bash install.sh --install-deps
+      - name: Windows native dependencies
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install graphviz openssl -y --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'Native dependency installation failed.' }
+      - name: Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\install.ps1
+      - name: Bash launcher smoke test
+        if: runner.os != 'Windows'
+        shell: bash
+        run: bash pkiviz.sh --version
+      - name: Windows launcher smoke test
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\pkiviz.ps1 --version
