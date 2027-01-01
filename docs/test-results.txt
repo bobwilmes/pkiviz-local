@@ -1,0 +1,28 @@
+dot - graphviz version 2.42.4 (0)
+test_alternate_paths (test_pkiviz.PKI.test_alternate_paths) ... ok
+test_before_cutoff (test_pkiviz.PKI.test_before_cutoff) ... ok
+test_boundary_all_browsers (test_pkiviz.PKI.test_boundary_all_browsers) ... ok
+test_cli_and_graph (test_pkiviz.PKI.test_cli_and_graph) ... ok
+test_crl_ok (test_pkiviz.PKI.test_crl_ok) ... ok
+test_crl_revoked (test_pkiviz.PKI.test_crl_revoked) ... ok
+test_crl_stale (test_pkiviz.PKI.test_crl_stale) ... ok
+test_crl_wrong_signer (test_pkiviz.PKI.test_crl_wrong_signer) ... ok
+test_custom_policy (test_pkiviz.PKI.test_custom_policy) ... ok
+test_expired (test_pkiviz.PKI.test_expired) ... ok
+test_hostname (test_pkiviz.PKI.test_hostname) ... ok
+test_leaf_p256_not_blocked (test_pkiviz.PKI.test_leaf_p256_not_blocked) ... ok
+test_missing_intermediate (test_pkiviz.PKI.test_missing_intermediate) ... ok
+test_missing_one_crl (test_pkiviz.PKI.test_missing_one_crl) ... ok
+test_missing_required_crl (test_pkiviz.PKI.test_missing_required_crl) ... ok
+test_path_length_violation (test_pkiviz.PKI.test_path_length_violation) ... ok
+test_private_client_purpose (test_pkiviz.PKI.test_private_client_purpose) ... ok
+test_private_unaffected (test_pkiviz.PKI.test_private_unaffected) ... ok
+test_root_p256_blocked (test_pkiviz.PKI.test_root_p256_blocked) ... ok
+test_rsa_chain (test_pkiviz.PKI.test_rsa_chain) ... ok
+test_wrong_issuer_signature (test_pkiviz.PKI.test_wrong_issuer_signature) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.239s
+
+OK
+PKIViz 0.1.1
